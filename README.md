@@ -1,6 +1,6 @@
 <p align="right"><b>한국어</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><img src="bada-icon.png" width="96" alt="BADA"></p>
+<p align="center"><img src="bada-banner.jpg" width="560" alt="BADA"></p>
 
 <h1 align="center">BADA (바다) <sup>베타</sup></h1>
 
