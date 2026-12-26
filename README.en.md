@@ -194,6 +194,8 @@ Please open an [Issue](https://github.com/BlueskyISK/BADA-releases/issues). Thes
 - GPU and RAM from `bada check`
 - What you did and what happened, and if possible the log (`.bada\logs\serve.log`)
 
+For questions or requests, email [insooge@gmail.com](mailto:insooge@gmail.com).
+
 ## License
 
 BADA is MIT-licensed during the free beta. Notices for the bundled open-source software are in `THIRD_PARTY_NOTICES.txt` in the install folder. Each model follows its own license. This repository holds only installers and update information; the source code is private.

@@ -192,6 +192,8 @@ Windows는 NVIDIA GPU면 CUDA, 그 밖의 GPU(AMD, Intel)는 Vulkan, GPU가 없�
 - `bada check`의 GPU, RAM 결과
 - 무엇을 했고 어떻게 됐는지, 가능하면 로그(`.bada\logs\serve.log`)
 
+궁금한 점이나 요청이 있으면 메일로 보내 주세요: [insooge@gmail.com](mailto:insooge@gmail.com)
+
 ## 라이선스
 
 무료 베타 기간의 바다는 MIT 라이선스입니다. 함께 들어 있는 오픈소스의 고지문은 설치 폴더의 `THIRD_PARTY_NOTICES.txt`에 있습니다. 모델은 각 모델의 라이선스를 따릅니다. 이 저장소에는 설치 파일과 업데이트 정보만 올라오고, 소스 코드는 비공개입니다.
