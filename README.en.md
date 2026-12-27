@@ -41,7 +41,7 @@ The more a model overflows GPU memory, the faster BADA is in comparison. On a la
 BADA saves documents it has read and conversations on the SSD. Continuing a conversation about a ~27K-token document after restarting took ollama **1 to 29 minutes** depending on the model (4 minutes or more for 19 of 22), because it reads the document again from the start; BADA took **0.4 to 6.7 seconds**. Opening a new chat on a document already read was also faster with BADA for 18 of 22 models (3 about the same, 1 slower; e.g. Gemma 4 12B 1.5 s vs 10.5 s).
 
 **3. Korean office work, inside your PC.**
-The ollama app accepts dragged text and PDF files ([ollama app announcement](https://ollama.com/blog/new-app)). BADA also reads **Hangul (.hwp, .hwpx)**, Word, Excel and PowerPoint files, and when you hand it a job it delivers **a Word report and an Excel table**. Web findings come with sources, and overwriting, deleting or sending always asks first. Where the ollama app connects to and launches outside coding tools such as Claude Code and Codex, BADA has this work agent built in. The interface is Korean, and Korean models such as Kakao Kanana-2 and KT Mi:dm 2.0 are in the list.
+The ollama app accepts dragged text and PDF files ([ollama app announcement](https://ollama.com/blog/new-app)). BADA also reads **Hangul (.hwp, .hwpx)**, Word, Excel and PowerPoint files, pictures and scanned PDFs, and when you hand it a job it delivers **a Word report and an Excel table**. Web findings come with sources, and overwriting, deleting or sending always asks first. Where the ollama app connects to and launches outside coding tools such as Claude Code and Codex, BADA has this work agent built in. The interface is Korean, and Korean models such as Kakao Kanana-2 and KT Mi:dm 2.0 are in the list.
 
 **4. It picks models that fit your PC.**
 After install BADA measures GPU, RAM and disk speed, shows the expected speed of each model on this PC, and lists the fastest first. Every model in the list was compared with ollama as above.
@@ -49,8 +49,8 @@ After install BADA measures GPU, RAM and disk speed, shows the expected speed of
 **5. Less waiting when several jobs run at once.**
 With 8 conversations sent at the same time (3 models), total throughput was 1.2 to 2.5× higher, all requests finished 1.3 to 1.9× sooner, and the slowest 5% got their first word 3 to 5× sooner. However, the median time to first word was shorter with ollama for 2 of the 3 models.
 
-**6. Web search goes straight from your PC, not through a middle server.**
-ollama's web search goes through ollama.com servers and needs an API key from an ollama account ([official docs](https://docs.ollama.com/capabilities/web-search)). BADA connects from this PC directly to the search services. English Wikipedia and the local index on this PC need no account; Korean queries go to Naver when you add your own Naver Search API key (requires a Naver Cloud sign-up). Without a key, Korean queries use the local index only.
+**6. Choose your web search services, with automatic fallback.**
+ollama's web search goes through ollama.com servers and needs an API key from an ollama account ([official docs](https://docs.ollama.com/capabilities/web-search)). BADA connects from this PC directly to the search services. Wikipedia (Korean Wikipedia for Korean questions) and the local index on this PC need no account; general web search uses your own Tavily or Firecrawl key. With both keys, when one runs out of free quota or is blocked, BADA passes the search to the other. Korean questions look for Korean pages first.
 
 **7. Your ollama tools keep working.**
 BADA serves an ollama-style API. Programs made for ollama, such as Open WebUI or editor extensions, work by changing the address to `http://127.0.0.1:11500`.
@@ -60,7 +60,7 @@ BADA serves an ollama-style API. Programs made for ollama, such as Open WebUI or
 - **When the model fits in GPU memory**: with small models (1-4B) that fit in GPU memory, chat speed and document reading are about the same as ollama. BADA's advantage is largest for models bigger than GPU memory and for long documents. On an RTX 4090, when the model fit in VRAM, chat was about the same as ollama or up to 5% slower, and a first document read was up to 22% slower in one case (see [Speed](#speed)).
 - **CPU only, no GPU**: reading a long document for the first time can still be 4-11% slower than ollama (being fixed). The CPU-only comparison was faster 28, about the same 4, slower 21.
 - **Mac**: on a MacBook Air M2 8 GB, faster 37, about the same 20, slower 2, so many results are close.
-- **Image input**: ollama can send pictures to vision models; BADA cannot yet (in preparation).
+- **Picture input**: ollama can send pictures straight to vision chat models. From 0.4.9 BADA reads pictures and scanned PDFs too, but it needs a separate picture-reading model (about 4.5 GB) on first use, and formats like webp and heic are not read yet.
 - **Number of models and cloud models**: ollama offers far more models and cloud models. BADA lists only models it has measured (other GGUF files can be added with `bada add`) and has no cloud models.
 - **Embeddings, ollama-style tool calls**: not yet in BADA's ollama-compatible API.
 
@@ -92,7 +92,7 @@ In a new terminal window, `bada open` opens BADA in your browser. No administrat
 
 - Mac: macOS 13.3 or later, Apple Silicon only (no Intel Macs yet). Uses the GPU through Metal.
 - Linux: glibc 2.35 (Ubuntu 22.04) or later. Uses the GPU (NVIDIA, AMD, Intel) when a Vulkan driver is present, otherwise the CPU.
-- Mac and Linux have no app window or tray icon yet, and speech, picture and video features are Windows only.
+- Mac and Linux have no app window or tray icon yet, and speech and picture/video generation are Windows only.
 
 ### Which PCs can run it
 
@@ -109,7 +109,8 @@ On Windows BADA picks the CUDA engine for NVIDIA GPUs, Vulkan for other GPUs (AM
 ### Chat
 - Pick a model and chat. For thinking models the thinking is shown folded, apart from the answer.
 - Drop a file into the chat and BADA reads it: text, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF, Hangul (.hwp, .hwpx).
-- Turn on **web search** and BADA searches and reads pages when needed, answering with sources. Korean queries use the Naver Search API (your own key, entered in settings); others use English Wikipedia and a local index of sites and RSS feeds you choose, stored on this PC.
+- Pictures (png, jpg, gif, bmp) and scanned PDFs (up to 20 pages) are read by a picture-reading model on your PC; pictures never leave the PC. The model (about 4.5 GB) is downloaded on first use.
+- Turn on **web search** and BADA searches and reads pages when needed, answering with sources. Wikipedia and a local index of sites and RSS feeds you choose (stored on this PC) need no key; general web search uses your own Tavily or Firecrawl key (entered on the agent settings page). With both, a blocked one hands over to the other.
 
 ### Hand it work (작업 → 업무)
 - Give it a job like "summarize the 5 documents in this folder into one file" or "the state of EV chargers in Korea as a Word report and an Excel table". BADA makes a plan, reads files and searches the web step by step, and creates the result files.
@@ -172,15 +173,15 @@ The same model files were loaded into BADA and ollama 0.40.21 and measured with 
 |---|---|---|
 | Downloading a model | Hugging Face, the ollama model registry for some models | The file address |
 | Checking for updates | GitHub (this repository) | Nothing (reads a version file) |
-| Web search (Korean, with your key) | Naver Search API (NAVER API HUB) | The search words, your API key |
-| Web search (other) | English Wikipedia | The search words |
+| Web search | Wikipedia (Korean, English) | The search words |
+| Web search (with your key) | Tavily, Firecrawl | The search words, your API key |
 | Local index | Sites and RSS feeds you chose | Page requests |
 | Reading pages, web research in jobs | Pages from search results, Naver and Daum search pages | Search words, page addresses |
-| Weather | Open-Meteo | The place name |
+| Weather | MET Norway, Wikidata | The place name, its location |
 | Gmail (experimental, only when set up) | Google (sign-in, Gmail API) | Your account sign-in, mail read requests |
 
 - Conversations are not sent to any outside AI service. With web search on, though, search words the AI writes from the conversation go to the search service.
-- Passwords and API keys are kept in Windows Credential Manager; the AI model only sees their names.
+- Passwords and API keys (web search keys included) are not written in settings files: they are kept in Windows Credential Manager (on Mac/Linux, a file only you can read). The AI model never sees the keys, and they are masked if they appear in results.
 
 ## Updates
 
@@ -198,7 +199,11 @@ For questions or requests, email [insooge@gmail.com](mailto:insooge@gmail.com).
 
 ## License
 
-BADA is MIT-licensed during the free beta. Notices for the bundled open-source software are in `THIRD_PARTY_NOTICES.txt` in the install folder. Each model follows its own license. This repository holds only installers and update information; the source code is private.
+From 0.4.9, BADA is under its own license (`LICENSE.txt` in the install folder). Individuals may use it free of charge, and you may sell what you make with BADA, such as text or images, or use it to earn revenue. Selling or renting BADA itself, running a paid service with BADA, or putting BADA into a product or service that is sold requires a separate agreement. Instead of re-uploading the installer elsewhere, please share the address of this page.
+
+Your output is subject to the license of the model that made it. Output made with a model licensed for non-commercial use only may not be usable commercially, so check the license on the model card.
+
+Versions up to 0.4.8 were distributed under the MIT license. Notices for the bundled open-source software are in `THIRD_PARTY_NOTICES.txt` in the install folder. This repository holds only installers and update information; the source code is not published.
 
 ---
 
