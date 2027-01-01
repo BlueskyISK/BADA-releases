@@ -1,3 +1,6 @@
+> 바다는 온아름으로 이름이 바뀌었습니다 → https://github.com/BlueskyISK/onarum
+> BADA is now Onarum → https://github.com/BlueskyISK/onarum
+
 <p align="right"><b>한국어</b> · <a href="README.en.md">English</a></p>
 
 <p align="center"><img src="bada-banner.jpg" width="560" alt="BADA"></p>
